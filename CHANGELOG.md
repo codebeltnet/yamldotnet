@@ -7,6 +7,10 @@ For more details, please refer to `PackageReleaseNotes.txt` on a per assembly ba
 > [!NOTE]
 > Changelog entries prior to version 8.4.0 was migrated from previous versions of `Cuemon.Extensions.YamlDotNet`, `Cuemon.Extensions.AspNetCore`, `Cuemon.Extensions.AspNetCore.Mvc` and `Cuemon.Extensions.Diagnostics`.
 
+## [11.0.1] - 2026-12-14
+
+This is a service update that focuses on package dependencies.
+
 ## [11.0.0] - 2026-11-12
 
 This major release adds .NET 11 support, removes .NET 9 targets, and updates the .NET and package toolchains alongside CI, release automation, and documentation asset caching.

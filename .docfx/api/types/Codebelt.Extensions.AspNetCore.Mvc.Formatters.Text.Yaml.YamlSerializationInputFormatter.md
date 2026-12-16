@@ -62,3 +62,7 @@ class Program
     }
 }
 ```
+
+<!-- docfx-run-actions:start -->
+<div class="docfx-run-actions" data-example-id="f0d4588a3d68b5782b6b6b32"><a href="~/run-actions/f0d4588a3d68b5782b6b6b32/native.ps1" data-transport="native">View Native Script</a> · <a href="~/run-actions/f0d4588a3d68b5782b6b6b32/docker.ps1" data-transport="docker">View Docker Script</a><p>Starts the host with a timeout, performs the demonstrated action, and shuts down cleanly.</p></div>
+<!-- docfx-run-actions:end -->

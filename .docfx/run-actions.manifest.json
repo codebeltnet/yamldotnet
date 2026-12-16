@@ -1,0 +1,488 @@
+{
+  "schemaVersion": 1,
+  "examples": [
+    {
+      "id": "01ae2f49b46672d6bedf0b21",
+      "exampleId": "Codebelt.Extensions.YamlDotNet.YamlConverterFactory#1",
+      "uid": "Codebelt.Extensions.YamlDotNet.YamlConverterFactory",
+      "fenceOrdinal": 1,
+      "strategy": "standalone",
+      "transports": [
+        "native",
+        "docker"
+      ],
+      "image": "codebeltnet/csrun:10",
+      "manifest": {
+        "schemaVersion": 1,
+        "mode": "console",
+        "framework": "net10.0",
+        "dependsOn": [
+          "Codebelt.Extensions.YamlDotNet@11.0.0",
+          "YamlDotNet@18.1.1"
+        ],
+        "source": "using System;\nusing System.Collections.Generic;\nusing System.IO;\nusing Codebelt.Extensions.YamlDotNet;\nusing Codebelt.Extensions.YamlDotNet.Formatters;\nusing YamlDotNet.Core;\n\nnamespace ExampleNamespace;\n\nclass Person\n{\n    public required string Name { get; set; }\n    public required int Age { get; set; }\n}\n\nclass Program\n{\n    static void Main()\n    {\n        // Create a custom converter for the Person type\n        var personConverter = YamlConverterFactory.Create<Person>(\n            writer: (emitter, person, formatter) =>\n            {\n                emitter.WriteStartObject();\n                emitter.WriteString(\"name\", person.Name);\n                emitter.WriteString(\"age\", person.Age.ToString());\n                emitter.WriteEndObject();\n            }\n        );\n        \n        // Add the custom converter to the formatter options\n        var options = new YamlFormatterOptions { Settings = new YamlSerializerOptions() };\n        options.Settings.Converters.Add(personConverter);\n        \n        // Use the formatter with the custom converter\n        var formatter = new YamlFormatter(options);\n        var person = new Person { Name = \"John Doe\", Age = 30 };\n        var yaml = formatter.Serialize(person, typeof(Person));\n        \n        using (var reader = new StreamReader(yaml))\n        {\n            Console.WriteLine(reader.ReadToEnd());\n        }\n    }\n}"
+      }
+    },
+    {
+      "id": "18e004e85bcf1baecfc7ba5c",
+      "exampleId": "Codebelt.Extensions.YamlDotNet.Diagnostics.ExceptionDescriptorExtensions#1",
+      "uid": "Codebelt.Extensions.YamlDotNet.Diagnostics.ExceptionDescriptorExtensions",
+      "fenceOrdinal": 1,
+      "strategy": "standalone",
+      "transports": [
+        "native",
+        "docker"
+      ],
+      "image": "codebeltnet/csrun:10",
+      "manifest": {
+        "schemaVersion": 1,
+        "mode": "console",
+        "framework": "net10.0",
+        "dependsOn": [
+          "Codebelt.Extensions.YamlDotNet@11.0.0",
+          "Cuemon.AspNetCore@11.0.1"
+        ],
+        "source": "using System;\nusing Codebelt.Extensions.YamlDotNet.Diagnostics;\nusing Codebelt.Extensions.YamlDotNet.Formatters;\nusing Cuemon.Diagnostics;\n\nnamespace ExampleNamespace;\n\nclass Program\n{\n    static void Main()\n    {\n        try\n        {\n            // Simulate an error\n            throw new InvalidOperationException(\"Database connection failed.\", \n                new TimeoutException(\"Connection timeout\"));\n        }\n        catch (Exception ex)\n        {\n            // Create an exception descriptor\n            var descriptor = new ExceptionDescriptor(ex, \"E500\", \"Database Error\");\n            \n            // Convert to YAML with default options\n            var yamlDefault = descriptor.ToYaml();\n            Console.WriteLine(\"Default YAML output:\");\n            Console.WriteLine(yamlDefault);\n            Console.WriteLine();\n            \n            // Convert with custom sensitivity settings\n            var yamlWithDetails = descriptor.ToYaml(options =>\n            {\n                options.SensitivityDetails = FaultSensitivityDetails.StackTrace | \n                                            FaultSensitivityDetails.Data | \n                                            FaultSensitivityDetails.Evidence;\n            });\n            Console.WriteLine(\"YAML with full details:\");\n            Console.WriteLine(yamlWithDetails);\n        }\n    }\n}"
+      }
+    },
+    {
+      "id": "1b514d8a965cdfb1efe90429",
+      "exampleId": "Codebelt.Extensions.YamlDotNet.NodeOptions#1",
+      "uid": "Codebelt.Extensions.YamlDotNet.NodeOptions",
+      "fenceOrdinal": 1,
+      "strategy": "standalone",
+      "transports": [
+        "native",
+        "docker"
+      ],
+      "image": "codebeltnet/csrun:10",
+      "manifest": {
+        "schemaVersion": 1,
+        "mode": "console",
+        "framework": "net10.0",
+        "dependsOn": [
+          "Codebelt.Extensions.YamlDotNet@11.0.0",
+          "YamlDotNet@18.1.1"
+        ],
+        "source": "using System;\nusing System.IO;\nusing Codebelt.Extensions.YamlDotNet;\nusing YamlDotNet.Core;\nusing YamlDotNet.Core.Events;\nusing YamlDotNet.Serialization;\n\nnamespace ExampleNamespace;\n\nclass Program\n{\n    static void Main()\n    {\n        var stringWriter = new StringWriter();\n        var emitter = new Emitter(stringWriter);\n        \n        // Create and configure node options with anchor and tag\n        var nodeOptions = new NodeOptions\n        {\n            Anchor = new AnchorName(\"myanchor\"),\n            Tag = new TagName(\"!custom-tag\")\n        };\n        \n        // These options can be passed to emitter extensions when writing YAML\n        // For example, when creating a custom converter\n        \n        // Write a simple configuration using basic NodeOptions\n        emitter.Emit(new StreamStart());\n        emitter.Emit(new DocumentStart());\n        emitter.WriteStartObject();\n        emitter.WriteString(\"name\", \"Configuration\");\n        emitter.WriteString(\"value\", \"example\");\n        emitter.WriteEndObject();\n        emitter.Emit(new DocumentEnd(true));\n        emitter.Emit(new StreamEnd());\n        \n        var yaml = stringWriter.ToString();\n        Console.WriteLine(yaml);\n    }\n}"
+      }
+    },
+    {
+      "id": "2d533703748008a24949eca0",
+      "exampleId": "Codebelt.Extensions.AspNetCore.Text.Yaml.Converters.YamlConverterExtensions#1",
+      "uid": "Codebelt.Extensions.AspNetCore.Text.Yaml.Converters.YamlConverterExtensions",
+      "fenceOrdinal": 1,
+      "strategy": "standalone",
+      "transports": [
+        "native",
+        "docker"
+      ],
+      "image": "codebeltnet/csrun:10",
+      "manifest": {
+        "schemaVersion": 1,
+        "mode": "console",
+        "framework": "net10.0",
+        "dependsOn": [
+          "Codebelt.Extensions.AspNetCore.Text.Yaml@11.0.0",
+          "Codebelt.Extensions.YamlDotNet@11.0.0"
+        ],
+        "sdk": "Microsoft.NET.Sdk.Web",
+        "frameworkReferences": [
+          "Microsoft.AspNetCore.App"
+        ],
+        "source": "using System;\nusing System.Collections.Generic;\nusing System.IO;\nusing System.Linq;\nusing Codebelt.Extensions.AspNetCore.Text.Yaml.Converters;\nusing Codebelt.Extensions.YamlDotNet;\nusing Codebelt.Extensions.YamlDotNet.Converters;\nusing Codebelt.Extensions.YamlDotNet.Formatters;\nusing Cuemon.Diagnostics;\nusing Microsoft.AspNetCore.Mvc;\n\nnamespace ExampleNamespace;\n\nclass Program\n{\n    static void Main()\n    {\n        var converters = new List<YamlConverter>();\n        \n        // Register the ProblemDetails converter\n        converters.AddProblemDetailsConverter();\n        \n        // Register the HttpExceptionDescriptor converter with custom sensitivity settings\n        converters.AddHttpExceptionDescriptorConverter(options =>\n        {\n            options.SensitivityDetails = FaultSensitivityDetails.StackTrace | FaultSensitivityDetails.Data;\n        });\n        \n        var formatter = new YamlFormatter(new YamlFormatterOptions { Settings = new YamlSerializerOptions { Converters = converters } });\n        \n        var problemDetails = new ProblemDetails\n        {\n            Type = \"https://example.com/errors/validation\",\n            Title = \"Validation Error\",\n            Status = 400,\n            Detail = \"One or more validation errors occurred.\"\n        };\n        \n        var yaml = formatter.Serialize(problemDetails, typeof(ProblemDetails));\n        using (var reader = new StreamReader(yaml))\n        {\n            Console.WriteLine(reader.ReadToEnd());\n        }\n    }\n}"
+      }
+    },
+    {
+      "id": "3c10f53d511af61183ed868d",
+      "exampleId": "Codebelt.Extensions.YamlDotNet.ScalarOptions#1",
+      "uid": "Codebelt.Extensions.YamlDotNet.ScalarOptions",
+      "fenceOrdinal": 1,
+      "strategy": "standalone",
+      "transports": [
+        "native",
+        "docker"
+      ],
+      "image": "codebeltnet/csrun:10",
+      "manifest": {
+        "schemaVersion": 1,
+        "mode": "console",
+        "framework": "net10.0",
+        "dependsOn": [
+          "Codebelt.Extensions.YamlDotNet@11.0.0",
+          "YamlDotNet@18.1.1"
+        ],
+        "source": "using System;\nusing System.IO;\nusing Codebelt.Extensions.YamlDotNet;\nusing YamlDotNet.Core;\nusing YamlDotNet.Core.Events;\nusing YamlDotNet.Serialization;\n\nnamespace ExampleNamespace;\n\nclass Program\n{\n    static void Main()\n    {\n        var stringWriter = new StringWriter();\n        var emitter = new Emitter(stringWriter);\n        \n        // Create scalar options for different formatting styles\n        var literalStyle = new ScalarOptions\n        {\n            Style = ScalarStyle.Literal,\n            IsKey = false\n        };\n        \n        var quotedStyle = new ScalarOptions\n        {\n            Style = ScalarStyle.DoubleQuoted,\n            IsPlainImplicit = false,\n            IsKey = false\n        };\n        \n        emitter.Emit(new StreamStart());\n        emitter.Emit(new DocumentStart());\n        emitter.WriteStartObject();\n        \n        // Write value with literal style (preserves newlines and formatting)\n        emitter.WritePropertyName(\"description\");\n        emitter.WriteValue(\n            \"This is a multi-line\\ndescription that uses\\nliteral style\",\n            o => o.Style = ScalarStyle.Literal\n        );\n        \n        // Write value with quoted style\n        emitter.WritePropertyName(\"code\");\n        emitter.WriteValue(\"special!chars@here\", o => o.Style = ScalarStyle.DoubleQuoted);\n        \n        emitter.WriteEndObject();\n        emitter.Emit(new DocumentEnd(true));\n        emitter.Emit(new StreamEnd());\n        \n        var yaml = stringWriter.ToString();\n        Console.WriteLine(yaml);\n    }\n}"
+      }
+    },
+    {
+      "id": "411e4e473fd53fa71daf5121",
+      "exampleId": "Codebelt.Extensions.YamlDotNet.Formatters.YamlFormatterOptionsExtensions#1",
+      "uid": "Codebelt.Extensions.YamlDotNet.Formatters.YamlFormatterOptionsExtensions",
+      "fenceOrdinal": 1,
+      "strategy": "standalone",
+      "transports": [
+        "native",
+        "docker"
+      ],
+      "image": "codebeltnet/csrun:10",
+      "manifest": {
+        "schemaVersion": 1,
+        "mode": "console",
+        "framework": "net10.0",
+        "dependsOn": [
+          "Codebelt.Extensions.YamlDotNet@11.0.0",
+          "YamlDotNet@18.1.1"
+        ],
+        "source": "using System;\nusing System.IO;\nusing Codebelt.Extensions.YamlDotNet;\nusing Codebelt.Extensions.YamlDotNet.Formatters;\nusing YamlDotNet.Core;\nusing YamlDotNet.Serialization;\nusing YamlDotNet.Serialization.NamingConventions;\n\nnamespace ExampleNamespace;\n\nclass Program\n{\n    static void Main()\n    {\n        // Create formatter options with camelCase naming convention\n        var options = new YamlFormatterOptions\n        {\n            Settings = new YamlSerializerOptions\n            {\n                NamingConvention = CamelCaseNamingConvention.Instance\n            }\n        };\n        \n        // Manually create a YAML converter that uses the naming convention\n        var converter = YamlConverterFactory.Create<PersonProfile>(\n            writer: (emitter, person, formatter) =>\n            {\n                emitter.WriteStartObject();\n                \n                // Apply naming convention to property names\n                emitter.WritePropertyName(options.SetPropertyName(\"FirstName\"));\n                emitter.WriteValue(person.FirstName);\n                \n                emitter.WritePropertyName(options.SetPropertyName(\"LastName\"));\n                emitter.WriteValue(person.LastName);\n                \n                emitter.WritePropertyName(options.SetPropertyName(\"EmailAddress\"));\n                emitter.WriteValue(person.EmailAddress);\n                \n                emitter.WriteEndObject();\n            }\n        );\n        \n        // Add converter to options\n        options.Settings.Converters.Add(converter);\n        \n        // Use formatter to serialize\n        var formatter = new Codebelt.Extensions.YamlDotNet.Formatters.YamlFormatter(options);\n        var person = new PersonProfile \n        { \n            FirstName = \"Jane\", \n            LastName = \"Smith\", \n            EmailAddress = \"jane@example.com\" \n        };\n        \n        var yaml = formatter.Serialize(person, typeof(PersonProfile));\n        using (var reader = new StreamReader(yaml))\n        {\n            Console.WriteLine(reader.ReadToEnd());\n        }\n        // Output will use camelCase:\n        // firstName: Jane\n        // lastName: Smith\n        // emailAddress: jane@example.com\n    }\n}\n\npublic class PersonProfile\n{\n    public required string FirstName { get; set; }\n    public required string LastName { get; set; }\n    public required string EmailAddress { get; set; }\n}"
+      }
+    },
+    {
+      "id": "5b359ca35215ac2a3232a576",
+      "exampleId": "Codebelt.Extensions.AspNetCore.Text.Yaml.Formatters.ServiceCollectionExtensions#1",
+      "uid": "Codebelt.Extensions.AspNetCore.Text.Yaml.Formatters.ServiceCollectionExtensions",
+      "fenceOrdinal": 1,
+      "strategy": "host",
+      "transports": [
+        "native",
+        "docker"
+      ],
+      "framework": "net10.0",
+      "image": "codebeltnet/csrun:10",
+      "source": "using System;\nusing Codebelt.Extensions.AspNetCore.Text.Yaml.Formatters;\nusing Codebelt.Extensions.YamlDotNet.Formatters;\nusing Cuemon.AspNetCore.Diagnostics;\nusing Cuemon.Diagnostics;\nusing Microsoft.AspNetCore.Builder;\nusing Microsoft.AspNetCore.Http;\nusing Microsoft.Extensions.DependencyInjection;\n\nnamespace ExampleNamespace;\n\nclass Program\n{\n    static void Main()\n    {\n        var builder = WebApplication.CreateBuilder();\n        \n        // Add YAML formatter options with custom sensitivity settings\n        builder.Services.AddYamlFormatterOptions(options =>\n        {\n            options.SensitivityDetails = FaultSensitivityDetails.FailureWithStackTrace | FaultSensitivityDetails.FailureWithData;\n        });\n        \n        // Add exception response formatter using YAML\n        builder.Services.AddYamlExceptionResponseFormatter(options =>\n        {\n            options.SensitivityDetails = FaultSensitivityDetails.All;\n        });\n        \n        var app = builder.Build();\n        \n        app.MapGet(\"/error\", (HttpContext context) => \n        {\n            throw new InvalidOperationException(\"Example exception\");\n        });\n        \n        app.MapGet(\"/\", async (HttpContext context) =>\n        {\n            await context.Response.WriteAsync(\"Hello World\");\n        });\n        \n        app.Run();\n    }\n}",
+      "hostHarness": {
+        "sdk": "Microsoft.NET.Sdk.Web",
+        "framework": "net10.0",
+        "dependsOn": [
+          "Codebelt.Extensions.AspNetCore.Text.Yaml@11.0.0",
+          "Codebelt.Extensions.YamlDotNet@11.0.0",
+          "Cuemon.AspNetCore@11.0.1"
+        ],
+        "probePath": "/",
+        "probeMethod": "GET",
+        "timeoutSeconds": 60,
+        "expectedStatusCode": 200,
+        "expectedBodyContains": "Hello World",
+        "startupDelayMs": 1000
+      }
+    },
+    {
+      "id": "5bcc8206a18f1653fc81d6c0",
+      "exampleId": "Codebelt.Extensions.YamlDotNet.Formatters.YamlFormatterOptions#1",
+      "uid": "Codebelt.Extensions.YamlDotNet.Formatters.YamlFormatterOptions",
+      "fenceOrdinal": 1,
+      "strategy": "standalone",
+      "transports": [
+        "native",
+        "docker"
+      ],
+      "image": "codebeltnet/csrun:10",
+      "manifest": {
+        "schemaVersion": 1,
+        "mode": "console",
+        "framework": "net10.0",
+        "dependsOn": [
+          "Codebelt.Extensions.YamlDotNet@11.0.0",
+          "Cuemon.AspNetCore@11.0.1"
+        ],
+        "source": "using System;\nusing System.Collections.Generic;\nusing System.IO;\nusing System.Text;\nusing Codebelt.Extensions.YamlDotNet.Converters;\nusing Codebelt.Extensions.YamlDotNet.Formatters;\nusing Cuemon.Diagnostics;\n\nnamespace ExampleNamespace;\n\nclass Program\n{\n    static void Main()\n    {\n        // Create options and configure defaults\n        var options = new YamlFormatterOptions\n        {\n            // Set encoding for output\n            Encoding = Encoding.UTF8,\n            \n            // Configure which exception details to include\n            SensitivityDetails = FaultSensitivityDetails.FailureWithStackTrace | FaultSensitivityDetails.FailureWithData\n        };\n        \n        // Use options to create a formatter\n        var formatter = new YamlFormatter(options);\n        \n        // Now use the formatter for serialization\n        try\n        {\n            throw new InvalidOperationException(\"Example error\");\n        }\n        catch (Exception ex)\n        {\n            var failure = new Failure(ex, FaultSensitivityDetails.FailureWithStackTrace | FaultSensitivityDetails.FailureWithData);\n            var yaml = formatter.Serialize(failure, typeof(Failure));\n            using (var reader = new StreamReader(yaml))\n            {\n                Console.WriteLine(reader.ReadToEnd());\n            }\n        }\n    }\n}"
+      }
+    },
+    {
+      "id": "60da8eca101ab392bf875e9a",
+      "exampleId": "Codebelt.Extensions.YamlDotNet.YamlSerializerOptions#1",
+      "uid": "Codebelt.Extensions.YamlDotNet.YamlSerializerOptions",
+      "fenceOrdinal": 1,
+      "strategy": "standalone",
+      "transports": [
+        "native",
+        "docker"
+      ],
+      "image": "codebeltnet/csrun:10",
+      "manifest": {
+        "schemaVersion": 1,
+        "mode": "console",
+        "framework": "net10.0",
+        "dependsOn": [
+          "Codebelt.Extensions.YamlDotNet@11.0.0",
+          "YamlDotNet@18.1.1"
+        ],
+        "source": "using System;\nusing System.IO;\nusing Codebelt.Extensions.YamlDotNet;\nusing Codebelt.Extensions.YamlDotNet.Converters;\nusing Codebelt.Extensions.YamlDotNet.Formatters;\nusing YamlDotNet.Serialization;\nusing YamlDotNet.Serialization.NamingConventions;\n\nnamespace ExampleNamespace;\n\npublic class Person\n{\n    public required string FirstName { get; set; }\n    public required string LastName { get; set; }\n}\n\nclass Program\n{\n    static void Main()\n    {\n        // Create and configure serializer options\n        var options = new YamlSerializerOptions\n        {\n            // Use camelCase for property names in YAML\n            NamingConvention = CamelCaseNamingConvention.Instance,\n            \n            // Configure indentation\n            WhiteSpaceIndentation = 2,\n            \n            // Do not use YAML aliases for duplicate objects\n            UseAliases = false,\n            \n            // Ensure data roundtrips correctly\n            EnsureRoundtrip = false\n        };\n        \n        // Add custom converters\n        options.Converters.AddFailureConverter();\n        \n        // Create a formatter using these options\n        var yamlFormatter = new Codebelt.Extensions.YamlDotNet.Formatters.YamlFormatter(new YamlFormatterOptions { Settings = options });\n        \n        var person = new Person { FirstName = \"John\", LastName = \"Doe\" };\n        var yaml = yamlFormatter.Serialize(person, typeof(Person));\n        \n        using (var reader = new StreamReader(yaml))\n        {\n            Console.WriteLine(reader.ReadToEnd());\n        }\n    }\n}"
+      }
+    },
+    {
+      "id": "61ea1dd8c43514e2f411a0d7",
+      "exampleId": "Codebelt.Extensions.AspNetCore.Text.Yaml.ServiceCollectionExtensions#1",
+      "uid": "Codebelt.Extensions.AspNetCore.Text.Yaml.ServiceCollectionExtensions",
+      "fenceOrdinal": 1,
+      "strategy": "host",
+      "transports": [
+        "native",
+        "docker"
+      ],
+      "framework": "net10.0",
+      "image": "codebeltnet/csrun:10",
+      "source": "using System.Threading.Tasks;\nusing Codebelt.Extensions.AspNetCore.Text.Yaml;\nusing Codebelt.Extensions.YamlDotNet.Formatters;\nusing Cuemon.Diagnostics;\nusing Microsoft.AspNetCore.Builder;\nusing Microsoft.Extensions.DependencyInjection;\n\nnamespace ExampleNamespace;\n\nclass Program\n{\n    static async Task Main()\n    {\n        var builder = WebApplication.CreateBuilder();\n        \n        // Add YAML formatting with default options and exception response formatter\n        builder.Services.AddMinimalYamlOptions(options =>\n        {\n            // Customize YAML serialization and exception sensitivity details\n            options.SensitivityDetails = FaultSensitivityDetails.StackTrace | FaultSensitivityDetails.Data;\n        });\n        \n        var app = builder.Build();\n        \n        app.MapGet(\"/\", () => \"YAML is now registered!\");\n        \n        await app.RunAsync();\n    }\n}",
+      "hostHarness": {
+        "sdk": "Microsoft.NET.Sdk.Web",
+        "framework": "net10.0",
+        "dependsOn": [
+          "Codebelt.Extensions.AspNetCore.Text.Yaml@11.0.0",
+          "Codebelt.Extensions.YamlDotNet@11.0.0"
+        ],
+        "probePath": "/",
+        "probeMethod": "GET",
+        "timeoutSeconds": 60,
+        "expectedStatusCode": 200,
+        "expectedBodyContains": "YAML is now registered!",
+        "startupDelayMs": 1000
+      }
+    },
+    {
+      "id": "6acfb199f33520a2ddf87412",
+      "exampleId": "Codebelt.Extensions.AspNetCore.Mvc.Formatters.Text.Yaml.YamlSerializationOutputFormatter#1",
+      "uid": "Codebelt.Extensions.AspNetCore.Mvc.Formatters.Text.Yaml.YamlSerializationOutputFormatter",
+      "fenceOrdinal": 1,
+      "strategy": "host",
+      "transports": [
+        "native",
+        "docker"
+      ],
+      "framework": "net10.0",
+      "image": "codebeltnet/csrun:10",
+      "source": "using Codebelt.Extensions.AspNetCore.Mvc.Formatters.Text.Yaml;\nusing Codebelt.Extensions.YamlDotNet.Formatters;\nusing Microsoft.AspNetCore.Builder;\nusing Microsoft.AspNetCore.Mvc;\nusing Microsoft.Extensions.DependencyInjection;\nusing Microsoft.Extensions.Options;\nusing System;\nusing System.Linq;\n\nnamespace ExampleNamespace;\n\npublic class Item\n{\n    public required int Id { get; set; }\n    public required string Name { get; set; }\n    public required string Description { get; set; }\n}\n\n[ApiController]\n[Route(\"api/[controller]\")]\npublic class DataController : ControllerBase\n{\n    [HttpGet(\"item\")]\n    public IActionResult GetItem()\n    {\n        var item = new Item { Id = 1, Name = \"Example Item\", Description = \"Sample data\" };\n        return Ok(item);\n    }\n}\n\nclass Program\n{\n    static void Main()\n    {\n        var builder = WebApplication.CreateBuilder();\n        \n        // Register YAML formatters - this adds YamlSerializationOutputFormatter\n        builder.Services.AddControllers()\n            .AddYamlFormatters();\n        \n        var app = builder.Build();\n        \n        // Verify the formatter is registered in MVC options\n        var mvcOptions = app.Services.GetRequiredService<IOptions<MvcOptions>>();\n        var outputFormatters = mvcOptions.Value.OutputFormatters;\n        var yamlOutputFormatter = outputFormatters.OfType<YamlSerializationOutputFormatter>().FirstOrDefault();\n        \n        if (yamlOutputFormatter != null)\n        {\n            Console.WriteLine($\"YamlSerializationOutputFormatter registered for types: {string.Join(\", \", yamlOutputFormatter.SupportedMediaTypes)}\");\n        }\n        \n        app.MapControllers();\n        app.Run();\n    }\n}",
+      "hostHarness": {
+        "sdk": "Microsoft.NET.Sdk.Web",
+        "framework": "net10.0",
+        "dependsOn": [
+          "Codebelt.Extensions.AspNetCore.Mvc.Formatters.Text.Yaml@11.0.0",
+          "Codebelt.Extensions.YamlDotNet@11.0.0"
+        ],
+        "probePath": "/api/data/item",
+        "probeMethod": "GET",
+        "timeoutSeconds": 60,
+        "expectedStatusCode": 200,
+        "expectedBodyContains": "Example Item",
+        "startupDelayMs": 1000
+      }
+    },
+    {
+      "id": "6da111a533bb58e1cdf204e9",
+      "exampleId": "Codebelt.Extensions.YamlDotNet.Converters.ExceptionConverter#1",
+      "uid": "Codebelt.Extensions.YamlDotNet.Converters.ExceptionConverter",
+      "fenceOrdinal": 1,
+      "strategy": "standalone",
+      "transports": [
+        "native",
+        "docker"
+      ],
+      "image": "codebeltnet/csrun:10",
+      "manifest": {
+        "schemaVersion": 1,
+        "mode": "console",
+        "framework": "net10.0",
+        "dependsOn": [
+          "Codebelt.Extensions.YamlDotNet@11.0.0"
+        ],
+        "source": "using System;\nusing System.Collections.Generic;\nusing System.IO;\nusing Codebelt.Extensions.YamlDotNet.Converters;\nusing Codebelt.Extensions.YamlDotNet.Formatters;\n\nnamespace ExampleNamespace;\n\nclass Program\n{\n    static void Main()\n    {\n        // Create an exception converter that includes stack traces and data\n        var converter = new ExceptionConverter(includeStackTrace: true, includeData: true);\n        \n        // Create formatter options and add the converter\n        var options = new YamlFormatterOptions();\n        options.Settings.Converters.Add(converter);\n        \n        // Create a formatter with the custom converter\n        var formatter = new YamlFormatter(options);\n        \n        // Demonstrate serialization with different levels of detail\n        try\n        {\n            throw new InvalidOperationException(\"An error occurred during processing.\", \n                new ArgumentException(\"Invalid argument provided\"));\n        }\n        catch (Exception ex)\n        {\n            // Serialize with full details\n            var yaml = formatter.Serialize(ex, typeof(Exception));\n            var reader = new StreamReader(yaml);\n            Console.WriteLine(\"Exception as YAML:\");\n            Console.WriteLine(reader.ReadToEnd());\n        }\n        \n        // Converter without stack trace\n        var minimalConverter = new ExceptionConverter(includeStackTrace: false, includeData: false);\n        var minimalOptions = new YamlFormatterOptions();\n        minimalOptions.Settings.Converters.Add(minimalConverter);\n        \n        try\n        {\n            throw new NullReferenceException(\"Value was null\");\n        }\n        catch (Exception ex)\n        {\n            var formatter2 = new YamlFormatter(minimalOptions);\n            var yaml = formatter2.Serialize(ex, typeof(Exception));\n            var reader = new StreamReader(yaml);\n            Console.WriteLine(\"\\nMinimal exception details:\");\n            Console.WriteLine(reader.ReadToEnd());\n        }\n    }\n}"
+      }
+    },
+    {
+      "id": "70f6afb68381c9c74f08de44",
+      "exampleId": "Codebelt.Extensions.YamlDotNet.Converters.YamlConverterExtensions#1",
+      "uid": "Codebelt.Extensions.YamlDotNet.Converters.YamlConverterExtensions",
+      "fenceOrdinal": 1,
+      "strategy": "standalone",
+      "transports": [
+        "native",
+        "docker"
+      ],
+      "image": "codebeltnet/csrun:10",
+      "manifest": {
+        "schemaVersion": 1,
+        "mode": "console",
+        "framework": "net10.0",
+        "dependsOn": [
+          "Codebelt.Extensions.YamlDotNet@11.0.0",
+          "Cuemon.AspNetCore@11.0.1"
+        ],
+        "source": "using System;\nusing System.Collections.Generic;\nusing System.IO;\nusing Codebelt.Extensions.YamlDotNet;\nusing Codebelt.Extensions.YamlDotNet.Converters;\nusing Codebelt.Extensions.YamlDotNet.Formatters;\nusing Cuemon.Diagnostics;\n\nnamespace ExampleNamespace;\n\nclass Program\n{\n    static void Main()\n    {\n        var converters = new List<YamlConverter>();\n        \n        // Register the Failure converter for detailed exception information\n        converters.AddFailureConverter();\n        \n        var formatter = new YamlFormatter(new YamlFormatterOptions \n        { \n            Settings = new YamlSerializerOptions { Converters = converters },\n            SensitivityDetails = FaultSensitivityDetails.FailureWithStackTrace | FaultSensitivityDetails.FailureWithData\n        });\n        \n        try\n        {\n            throw new InvalidOperationException(\"An error occurred during processing.\");\n        }\n        catch (Exception ex)\n        {\n            var failure = new Failure(ex, FaultSensitivityDetails.FailureWithStackTrace | FaultSensitivityDetails.FailureWithData);\n            var yaml = formatter.Serialize(failure, typeof(Failure));\n            using (var reader = new StreamReader(yaml))\n            {\n                Console.WriteLine(reader.ReadToEnd());\n            }\n        }\n    }\n}"
+      }
+    },
+    {
+      "id": "936d8bc75098b54005066846",
+      "exampleId": "Codebelt.Extensions.YamlDotNet.Formatters.YamlFormatter#1",
+      "uid": "Codebelt.Extensions.YamlDotNet.Formatters.YamlFormatter",
+      "fenceOrdinal": 1,
+      "strategy": "standalone",
+      "transports": [
+        "native",
+        "docker"
+      ],
+      "image": "codebeltnet/csrun:10",
+      "manifest": {
+        "schemaVersion": 1,
+        "mode": "console",
+        "framework": "net10.0",
+        "dependsOn": [
+          "Codebelt.Extensions.YamlDotNet@11.0.0"
+        ],
+        "source": "using System;\nusing System.IO;\nusing System.Text;\nusing Codebelt.Extensions.YamlDotNet.Formatters;\n\nnamespace ExampleNamespace;\n\npublic class AppConfiguration\n{\n    public string ApplicationName { get; set; }\n    public string Version { get; set; }\n    public int MaxConnections { get; set; }\n}\n\nclass Program\n{\n    static void Main()\n    {\n        // Create and configure the formatter\n        var formatter = new YamlFormatter(options =>\n        {\n            options.Settings.Encoding = Encoding.UTF8;\n        });\n        \n        // Serialize an object to YAML\n        var config = new AppConfiguration\n        {\n            ApplicationName = \"MyApplication\",\n            Version = \"1.0.0\",\n            MaxConnections = 100\n        };\n        \n        var yamlStream = formatter.Serialize(config, typeof(AppConfiguration));\n        var yamlText = new StreamReader(yamlStream).ReadToEnd();\n        Console.WriteLine(\"Serialized YAML:\");\n        Console.WriteLine(yamlText);\n        \n        // Reset stream for deserialization\n        yamlStream = new MemoryStream(Encoding.UTF8.GetBytes(yamlText));\n        \n        // Deserialize YAML back to object\n        var deserializedConfig = (AppConfiguration)formatter.Deserialize(yamlStream, typeof(AppConfiguration));\n        Console.WriteLine($\"\\nDeserialized config: {deserializedConfig.ApplicationName} v{deserializedConfig.Version}\");\n    }\n}"
+      }
+    },
+    {
+      "id": "a5b1f204cd222d3a850e3e56",
+      "exampleId": "Codebelt.Extensions.YamlDotNet.Converters.ExceptionDescriptorConverter#1",
+      "uid": "Codebelt.Extensions.YamlDotNet.Converters.ExceptionDescriptorConverter",
+      "fenceOrdinal": 1,
+      "strategy": "standalone",
+      "transports": [
+        "native",
+        "docker"
+      ],
+      "image": "codebeltnet/csrun:10",
+      "manifest": {
+        "schemaVersion": 1,
+        "mode": "console",
+        "framework": "net10.0",
+        "dependsOn": [
+          "Codebelt.Extensions.YamlDotNet@11.0.0",
+          "Cuemon.AspNetCore@11.0.1"
+        ],
+        "source": "using System;\nusing System.Collections.Generic;\nusing System.IO;\nusing Codebelt.Extensions.YamlDotNet.Converters;\nusing Codebelt.Extensions.YamlDotNet.Formatters;\nusing Cuemon.Diagnostics;\n\nnamespace ExampleNamespace;\n\nclass Program\n{\n    static void Main()\n    {\n        // Create an exception and descriptor\n        try\n        {\n            throw new InvalidOperationException(\"Operation failed.\", \n                new ArgumentException(\"Invalid input\"));\n        }\n        catch (Exception ex)\n        {\n            var descriptor = new ExceptionDescriptor(ex, \"E001\", \"An operation error occurred.\");\n            \n            // Create converter with custom sensitivity settings\n            var converter = new ExceptionDescriptorConverter(options =>\n            {\n                options.SensitivityDetails = FaultSensitivityDetails.StackTrace | \n                                            FaultSensitivityDetails.Data | \n                                            FaultSensitivityDetails.Evidence;\n            });\n            \n            // Create formatter with the converter\n            var formatterOptions = new YamlFormatterOptions();\n            formatterOptions.Settings.Converters.Add(converter);\n            \n            var formatter = new YamlFormatter(formatterOptions);\n            \n            // Serialize the descriptor\n            var yaml = formatter.Serialize(descriptor, typeof(ExceptionDescriptor));\n            using (var reader = new StreamReader(yaml))\n            {\n                Console.WriteLine(\"Exception Descriptor as YAML:\");\n                Console.WriteLine(reader.ReadToEnd());\n            }\n        }\n    }\n}"
+      }
+    },
+    {
+      "id": "ab539be1c2606b1de521f964",
+      "exampleId": "Codebelt.Extensions.AspNetCore.Mvc.Formatters.Text.Yaml.YamlSerializationMvcOptionsSetup#1",
+      "uid": "Codebelt.Extensions.AspNetCore.Mvc.Formatters.Text.Yaml.YamlSerializationMvcOptionsSetup",
+      "fenceOrdinal": 1,
+      "strategy": "standalone",
+      "transports": [
+        "native",
+        "docker"
+      ],
+      "image": "codebeltnet/csrun:10",
+      "manifest": {
+        "schemaVersion": 1,
+        "mode": "console",
+        "framework": "net10.0",
+        "dependsOn": [
+          "Codebelt.Extensions.AspNetCore.Mvc.Formatters.Text.Yaml@11.0.0",
+          "Codebelt.Extensions.YamlDotNet@11.0.0"
+        ],
+        "sdk": "Microsoft.NET.Sdk.Web",
+        "frameworkReferences": [
+          "Microsoft.AspNetCore.App"
+        ],
+        "source": "using System;\nusing System.Linq;\nusing Codebelt.Extensions.AspNetCore.Mvc.Formatters.Text.Yaml;\nusing Codebelt.Extensions.YamlDotNet.Formatters;\nusing Microsoft.AspNetCore.Mvc;\nusing Microsoft.Extensions.Options;\n\nnamespace ExampleNamespace;\n\nclass Program\n{\n    static void Main()\n    {\n        // Create default YamlFormatterOptions\n        var formatterOptions = new OptionsWrapper<YamlFormatterOptions>(new YamlFormatterOptions());\n        \n        // Instantiate YamlSerializationMvcOptionsSetup with the options\n        var setup = new YamlSerializationMvcOptionsSetup(formatterOptions);\n        \n        // Create a MvcOptions instance to be configured\n        var mvcOptions = new MvcOptions();\n        \n        // Verify the initial state - no YAML formatters yet\n        int initialInputCount = mvcOptions.InputFormatters.Count;\n        int initialOutputCount = mvcOptions.OutputFormatters.Count;\n        Console.WriteLine($\"Before configuration:\");\n        Console.WriteLine($\"  Input formatters: {initialInputCount}\");\n        Console.WriteLine($\"  Output formatters: {initialOutputCount}\");\n        \n        // Apply the configuration by calling the setup action\n        setup.Configure(mvcOptions);\n        \n        // After configuration, YAML formatters are added to MvcOptions\n        int afterInputCount = mvcOptions.InputFormatters.Count;\n        int afterOutputCount = mvcOptions.OutputFormatters.Count;\n        Console.WriteLine($\"After YamlSerializationMvcOptionsSetup configuration:\");\n        Console.WriteLine($\"  Input formatters: {afterInputCount}\");\n        Console.WriteLine($\"  Output formatters: {afterOutputCount}\");\n        \n        var hasYamlInput = mvcOptions.InputFormatters.OfType<YamlSerializationInputFormatter>().Any();\n        var hasYamlOutput = mvcOptions.OutputFormatters.OfType<YamlSerializationOutputFormatter>().Any();\n        Console.WriteLine($\"  YAML input formatter added: {hasYamlInput}\");\n        Console.WriteLine($\"  YAML output formatter added: {hasYamlOutput}\");\n    }\n}"
+      }
+    },
+    {
+      "id": "b9c09d5ffc51c8d95b95bf50",
+      "exampleId": "Codebelt.Extensions.AspNetCore.Mvc.Formatters.Text.Yaml.MvcCoreBuilderExtensions#1",
+      "uid": "Codebelt.Extensions.AspNetCore.Mvc.Formatters.Text.Yaml.MvcCoreBuilderExtensions",
+      "fenceOrdinal": 1,
+      "strategy": "host",
+      "transports": [
+        "native",
+        "docker"
+      ],
+      "framework": "net10.0",
+      "image": "codebeltnet/csrun:10",
+      "source": "using Codebelt.Extensions.AspNetCore.Mvc.Formatters.Text.Yaml;\nusing Codebelt.Extensions.YamlDotNet.Formatters;\nusing Cuemon.Diagnostics;\nusing Microsoft.AspNetCore.Builder;\nusing Microsoft.AspNetCore.Mvc;\nusing Microsoft.Extensions.DependencyInjection;\n\nnamespace ExampleNamespace;\n\nclass Program\n{\n    static void Main()\n    {\n        var builder = WebApplication.CreateBuilder();\n        \n        // Add MVC core services with YAML formatters\n        var mvcCoreBuilder = builder.Services.AddMvcCore()\n            .AddYamlFormatters(options =>\n            {\n                options.SensitivityDetails = FaultSensitivityDetails.StackTrace | FaultSensitivityDetails.Data;\n            });\n        \n        // Or configure options separately with required parameter\n        builder.Services.AddMvcCore()\n            .AddYamlFormattersOptions(options =>\n            {\n                options.SensitivityDetails = FaultSensitivityDetails.All;\n            });\n        \n        var app = builder.Build();\n        \n        app.MapControllers();\n        \n        app.Run();\n    }\n}",
+      "hostHarness": {
+        "sdk": "Microsoft.NET.Sdk.Web",
+        "framework": "net10.0",
+        "dependsOn": [
+          "Codebelt.Extensions.AspNetCore.Mvc.Formatters.Text.Yaml@11.0.0",
+          "Codebelt.Extensions.YamlDotNet@11.0.0"
+        ],
+        "probePath": "/",
+        "probeMethod": "GET",
+        "timeoutSeconds": 60,
+        "expectedStatusCode": 404,
+        "expectedBodyContains": "",
+        "startupDelayMs": 1000
+      }
+    },
+    {
+      "id": "d36d6459468ead26c7741e65",
+      "exampleId": "Codebelt.Extensions.AspNetCore.Mvc.Formatters.Text.Yaml.MvcBuilderExtensions#1",
+      "uid": "Codebelt.Extensions.AspNetCore.Mvc.Formatters.Text.Yaml.MvcBuilderExtensions",
+      "fenceOrdinal": 1,
+      "strategy": "host",
+      "transports": [
+        "native",
+        "docker"
+      ],
+      "framework": "net10.0",
+      "image": "codebeltnet/csrun:10",
+      "source": "using Codebelt.Extensions.AspNetCore.Mvc.Formatters.Text.Yaml;\nusing Codebelt.Extensions.YamlDotNet.Formatters;\nusing Cuemon.Diagnostics;\nusing Microsoft.AspNetCore.Builder;\nusing Microsoft.AspNetCore.Mvc;\nusing Microsoft.Extensions.DependencyInjection;\n\nnamespace ExampleNamespace;\n\nclass Program\n{\n    static void Main()\n    {\n        var builder = WebApplication.CreateBuilder();\n        \n        // Add MVC with YAML formatters\n        builder.Services.AddControllersWithViews()\n            .AddYamlFormatters(options =>\n            {\n                options.SensitivityDetails = FaultSensitivityDetails.StackTrace | FaultSensitivityDetails.Data;\n            });\n        \n        // Or configure options separately\n        builder.Services.AddControllersWithViews()\n            .AddYamlFormattersOptions(options =>\n            {\n                options.SensitivityDetails = FaultSensitivityDetails.All;\n            });\n        \n        var app = builder.Build();\n        \n        app.MapControllers();\n        \n        app.Run();\n    }\n}",
+      "hostHarness": {
+        "sdk": "Microsoft.NET.Sdk.Web",
+        "framework": "net10.0",
+        "dependsOn": [
+          "Codebelt.Extensions.AspNetCore.Mvc.Formatters.Text.Yaml@11.0.0",
+          "Codebelt.Extensions.YamlDotNet@11.0.0"
+        ],
+        "probePath": "/",
+        "probeMethod": "GET",
+        "timeoutSeconds": 60,
+        "expectedStatusCode": 404,
+        "expectedBodyContains": "",
+        "startupDelayMs": 1000
+      }
+    },
+    {
+      "id": "e6c47feb36273fde7c90b451",
+      "exampleId": "Codebelt.Extensions.YamlDotNet.EmitterExtensions#1",
+      "uid": "Codebelt.Extensions.YamlDotNet.EmitterExtensions",
+      "fenceOrdinal": 1,
+      "strategy": "standalone",
+      "transports": [
+        "native",
+        "docker"
+      ],
+      "image": "codebeltnet/csrun:10",
+      "manifest": {
+        "schemaVersion": 1,
+        "mode": "console",
+        "framework": "net10.0",
+        "dependsOn": [
+          "Codebelt.Extensions.YamlDotNet@11.0.0",
+          "YamlDotNet@18.1.1"
+        ],
+        "source": "using System;\nusing System.IO;\nusing Codebelt.Extensions.YamlDotNet;\nusing Codebelt.Extensions.YamlDotNet.Formatters;\nusing YamlDotNet.Core;\nusing YamlDotNet.Core.Events;\nusing YamlDotNet.Serialization;\n\nnamespace ExampleNamespace;\n\npublic class AppConfig\n{\n    public string Name { get; set; }\n    public string Version { get; set; }\n    public string[] Features { get; set; }\n}\n\nclass Program\n{\n    static void Main()\n    {\n        var options = new YamlFormatterOptions();\n        var stringWriter = new StringWriter();\n        var emitter = new Emitter(stringWriter);\n        emitter.Emit(new StreamStart());\n        emitter.Emit(new DocumentStart());\n        \n        // Use WriteStartObject and WriteString for simple key-value pairs\n        emitter.WriteStartObject();\n        emitter.WriteString(\"applicationName\", \"MyApp\");\n        emitter.WriteString(\"version\", \"1.0.0\");\n        \n        // Use WriteStartArray and WriteEndArray for list values\n        emitter.WritePropertyName(\"features\");\n        emitter.WriteStartArray();\n        emitter.WriteValue(\"logging\");\n        emitter.WriteValue(\"metrics\");\n        emitter.WriteValue(\"debugging\");\n        emitter.WriteEndArray();\n        \n        // Use WriteObject to serialize a complex object\n        emitter.WritePropertyName(\"configuration\");\n        var config = new AppConfig { Name = \"Primary\", Version = \"2.0\", Features = new[] { \"auth\", \"caching\" } };\n        emitter.WriteObject(config, options);\n        \n        emitter.WriteEndObject();\n        emitter.Emit(new DocumentEnd(true));\n        emitter.Emit(new StreamEnd());\n        \n        Console.WriteLine(stringWriter.ToString());\n    }\n}"
+      }
+    },
+    {
+      "id": "f0d4588a3d68b5782b6b6b32",
+      "exampleId": "Codebelt.Extensions.AspNetCore.Mvc.Formatters.Text.Yaml.YamlSerializationInputFormatter#1",
+      "uid": "Codebelt.Extensions.AspNetCore.Mvc.Formatters.Text.Yaml.YamlSerializationInputFormatter",
+      "fenceOrdinal": 1,
+      "strategy": "host",
+      "transports": [
+        "native",
+        "docker"
+      ],
+      "framework": "net10.0",
+      "image": "codebeltnet/csrun:10",
+      "source": "using System;\nusing System.Linq;\nusing Codebelt.Extensions.AspNetCore.Mvc.Formatters.Text.Yaml;\nusing Codebelt.Extensions.YamlDotNet.Formatters;\nusing Microsoft.AspNetCore.Builder;\nusing Microsoft.AspNetCore.Mvc;\nusing Microsoft.Extensions.DependencyInjection;\nusing Microsoft.Extensions.Options;\n\nnamespace ExampleNamespace;\n\npublic class CreateItemRequest\n{\n    public required string Name { get; set; }\n    public required string Description { get; set; }\n}\n\n[ApiController]\n[Route(\"api/[controller]\")]\npublic class DataController : ControllerBase\n{\n    [HttpPost(\"item\")]\n    public IActionResult CreateItem([FromBody] CreateItemRequest request)\n    {\n        return Ok(new { message = $\"Item '{request.Name}' created successfully\" });\n    }\n}\n\nclass Program\n{\n    static void Main()\n    {\n        var builder = WebApplication.CreateBuilder();\n        \n        // Register YAML formatters - this adds YamlSerializationInputFormatter\n        builder.Services.AddControllers()\n            .AddYamlFormatters();\n        \n        var app = builder.Build();\n        \n        // Verify the formatter is registered in MVC options\n        var mvcOptions = app.Services.GetRequiredService<IOptions<MvcOptions>>();\n        var inputFormatters = mvcOptions.Value.InputFormatters;\n        var yamlInputFormatter = inputFormatters.OfType<YamlSerializationInputFormatter>().FirstOrDefault();\n        \n        if (yamlInputFormatter != null)\n        {\n            Console.WriteLine($\"YamlSerializationInputFormatter registered for types: {string.Join(\", \", yamlInputFormatter.SupportedMediaTypes)}\");\n        }\n        \n        app.MapControllers();\n        app.Run();\n    }\n}",
+      "hostHarness": {
+        "sdk": "Microsoft.NET.Sdk.Web",
+        "framework": "net10.0",
+        "dependsOn": [
+          "Codebelt.Extensions.AspNetCore.Mvc.Formatters.Text.Yaml@11.0.0",
+          "Codebelt.Extensions.YamlDotNet@11.0.0"
+        ],
+        "probePath": "/api/data/item",
+        "probeMethod": "POST",
+        "timeoutSeconds": 60,
+        "expectedStatusCode": 415,
+        "expectedBodyContains": "",
+        "startupDelayMs": 1000
+      }
+    }
+  ]
+}

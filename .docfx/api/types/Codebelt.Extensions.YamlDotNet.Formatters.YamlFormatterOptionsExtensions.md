@@ -81,3 +81,7 @@ public class PersonProfile
     public required string EmailAddress { get; set; }
 }
 ```
+
+<!-- docfx-run-actions:start -->
+<div class="docfx-run-actions" data-example-id="411e4e473fd53fa71daf5121"><a href="~/run-actions/411e4e473fd53fa71daf5121/native.ps1" data-transport="native">View Native Script</a> · <a href="~/run-actions/411e4e473fd53fa71daf5121/docker.ps1" data-transport="docker">View Docker Script</a></div>
+<!-- docfx-run-actions:end -->

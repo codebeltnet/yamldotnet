@@ -15,7 +15,8 @@
       "memberLayout": "separatePages",
       "filter": "filterConfig.yml",
       "properties": {
-        "TargetFramework": "net10.0"
+        "SignAssembly": "false",
+        "SkipSignAssembly": "true"
       }
     }
   ],
@@ -45,6 +46,11 @@
         "files": [
           "images/**"
         ]
+      },
+      {
+        "files": [
+          "run-actions/**"
+        ]
       }
     ],
     "globalMetadata": {
@@ -71,6 +77,7 @@
     "template": [
       "default",
       "modern",
+      "templates/modern",
       "templates/ms-style"
     ],
     "overwrite": [
@@ -90,8 +97,6 @@
     "noLangKeyword": false,
     "keepFileLink": false,
     "cleanupCacheHistory": false,
-    "disableGitFeatures": false,
-    "xrefService": [
-      "https://github.com/dotnet/docfx/raw/main/.xrefmap.json" ]
+    "disableGitFeatures": false
   }
 }

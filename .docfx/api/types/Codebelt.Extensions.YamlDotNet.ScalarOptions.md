@@ -11,6 +11,7 @@ using System;
 using System.IO;
 using Codebelt.Extensions.YamlDotNet;
 using YamlDotNet.Core;
+using YamlDotNet.Core.Events;
 using YamlDotNet.Serialization;
 
 namespace ExampleNamespace;
@@ -36,6 +37,8 @@ class Program
             IsKey = false
         };
         
+        emitter.Emit(new StreamStart());
+        emitter.Emit(new DocumentStart());
         emitter.WriteStartObject();
         
         // Write value with literal style (preserves newlines and formatting)
@@ -50,9 +53,15 @@ class Program
         emitter.WriteValue("special!chars@here", o => o.Style = ScalarStyle.DoubleQuoted);
         
         emitter.WriteEndObject();
+        emitter.Emit(new DocumentEnd(true));
+        emitter.Emit(new StreamEnd());
         
         var yaml = stringWriter.ToString();
         Console.WriteLine(yaml);
     }
 }
 ```
+
+<!-- docfx-run-actions:start -->
+<div class="docfx-run-actions" data-example-id="3c10f53d511af61183ed868d"><a href="~/run-actions/3c10f53d511af61183ed868d/native.ps1" data-transport="native">View Native Script</a> · <a href="~/run-actions/3c10f53d511af61183ed868d/docker.ps1" data-transport="docker">View Docker Script</a></div>
+<!-- docfx-run-actions:end -->

@@ -1,0 +1,352 @@
+{
+  "examples": [
+    {
+      "uid": "Codebelt.Extensions.AspNetCore.Mvc.Formatters.Text.Yaml.MvcBuilderExtensions",
+      "exampleId": "Codebelt.Extensions.AspNetCore.Mvc.Formatters.Text.Yaml.MvcBuilderExtensions#1",
+      "fenceOrdinal": 1,
+      "sourceSha256": "AD2BDE25BE3658F9B56BBFCA70C6956A28AFC5E8A28F75B0792705510E90BA7F",
+      "mode": "host",
+      "hostHarness": {
+        "sdk": "Microsoft.NET.Sdk.Web",
+        "framework": "net10.0",
+        "dependsOn": [
+          "Codebelt.Extensions.AspNetCore.Mvc.Formatters.Text.Yaml@11.0.0",
+          "Codebelt.Extensions.YamlDotNet@11.0.0"
+        ],
+        "probePath": "/",
+        "probeMethod": "GET",
+        "timeoutSeconds": 60,
+        "expectedStatusCode": 404
+      }
+    },
+    {
+      "uid": "Codebelt.Extensions.AspNetCore.Mvc.Formatters.Text.Yaml.MvcCoreBuilderExtensions",
+      "exampleId": "Codebelt.Extensions.AspNetCore.Mvc.Formatters.Text.Yaml.MvcCoreBuilderExtensions#1",
+      "fenceOrdinal": 1,
+      "sourceSha256": "072EB5196940830F06220C03D9BC9ACEFC8DCC3BCE94C1996C5BD4B17682CCFA",
+      "mode": "host",
+      "hostHarness": {
+        "sdk": "Microsoft.NET.Sdk.Web",
+        "framework": "net10.0",
+        "dependsOn": [
+          "Codebelt.Extensions.AspNetCore.Mvc.Formatters.Text.Yaml@11.0.0",
+          "Codebelt.Extensions.YamlDotNet@11.0.0"
+        ],
+        "probePath": "/",
+        "probeMethod": "GET",
+        "timeoutSeconds": 60,
+        "expectedStatusCode": 404
+      }
+    },
+    {
+      "uid": "Codebelt.Extensions.AspNetCore.Mvc.Formatters.Text.Yaml.YamlSerializationInputFormatter",
+      "exampleId": "Codebelt.Extensions.AspNetCore.Mvc.Formatters.Text.Yaml.YamlSerializationInputFormatter#1",
+      "fenceOrdinal": 1,
+      "sourceSha256": "EC0A384239C382905E7C182A73C5E71DB69430E262DE652097CE6AFA7DB8CF53",
+      "mode": "host",
+      "hostHarness": {
+        "sdk": "Microsoft.NET.Sdk.Web",
+        "framework": "net10.0",
+        "dependsOn": [
+          "Codebelt.Extensions.AspNetCore.Mvc.Formatters.Text.Yaml@11.0.0",
+          "Codebelt.Extensions.YamlDotNet@11.0.0"
+        ],
+        "probePath": "/api/data/item",
+        "probeMethod": "POST",
+        "timeoutSeconds": 60,
+        "expectedStatusCode": 415
+      }
+    },
+    {
+      "uid": "Codebelt.Extensions.AspNetCore.Mvc.Formatters.Text.Yaml.YamlSerializationOutputFormatter",
+      "exampleId": "Codebelt.Extensions.AspNetCore.Mvc.Formatters.Text.Yaml.YamlSerializationOutputFormatter#1",
+      "fenceOrdinal": 1,
+      "sourceSha256": "53687F13069F7596A85A3857B2AF7ECA81F13454D67473EEA2E7A9DE3C5CA459",
+      "mode": "host",
+      "hostHarness": {
+        "sdk": "Microsoft.NET.Sdk.Web",
+        "framework": "net10.0",
+        "dependsOn": [
+          "Codebelt.Extensions.AspNetCore.Mvc.Formatters.Text.Yaml@11.0.0",
+          "Codebelt.Extensions.YamlDotNet@11.0.0"
+        ],
+        "probePath": "/api/data/item",
+        "probeMethod": "GET",
+        "timeoutSeconds": 60,
+        "expectedStatusCode": 200,
+        "expectedBodyContains": "Example Item"
+      }
+    },
+    {
+      "uid": "Codebelt.Extensions.AspNetCore.Text.Yaml.Formatters.ServiceCollectionExtensions",
+      "exampleId": "Codebelt.Extensions.AspNetCore.Text.Yaml.Formatters.ServiceCollectionExtensions#1",
+      "fenceOrdinal": 1,
+      "sourceSha256": "3DD7074254E6D2A7F15BFA215ADD6846FED35C9985F19EE0E91E3915CF7034A7",
+      "mode": "host",
+      "hostHarness": {
+        "sdk": "Microsoft.NET.Sdk.Web",
+        "framework": "net10.0",
+        "dependsOn": [
+          "Codebelt.Extensions.AspNetCore.Text.Yaml@11.0.0",
+          "Codebelt.Extensions.YamlDotNet@11.0.0",
+          "Cuemon.AspNetCore@11.0.1"
+        ],
+        "probePath": "/",
+        "probeMethod": "GET",
+        "timeoutSeconds": 60,
+        "expectedStatusCode": 200,
+        "expectedBodyContains": "Hello World"
+      }
+    },
+    {
+      "uid": "Codebelt.Extensions.AspNetCore.Text.Yaml.ServiceCollectionExtensions",
+      "exampleId": "Codebelt.Extensions.AspNetCore.Text.Yaml.ServiceCollectionExtensions#1",
+      "fenceOrdinal": 1,
+      "sourceSha256": "CC50FFDBB0AFE5B8F81F53AB30FF6EE75854D5AF83B1D1896093E59CBB168382",
+      "mode": "host",
+      "hostHarness": {
+        "sdk": "Microsoft.NET.Sdk.Web",
+        "framework": "net10.0",
+        "dependsOn": [
+          "Codebelt.Extensions.AspNetCore.Text.Yaml@11.0.0",
+          "Codebelt.Extensions.YamlDotNet@11.0.0"
+        ],
+        "probePath": "/",
+        "probeMethod": "GET",
+        "timeoutSeconds": 60,
+        "expectedStatusCode": 200,
+        "expectedBodyContains": "YAML is now registered!"
+      }
+    },
+    {
+      "uid": "Codebelt.Extensions.AspNetCore.Mvc.Formatters.Text.Yaml.YamlSerializationMvcOptionsSetup",
+      "exampleId": "Codebelt.Extensions.AspNetCore.Mvc.Formatters.Text.Yaml.YamlSerializationMvcOptionsSetup#1",
+      "fenceOrdinal": 1,
+      "sourceSha256": "53D60658AA798607DF54CD19E36F89848422ED8F6C48F79C5B9F4858EA585336",
+      "whitespaceSha256": "48C94D928AEFCF6C73C5F65048D3D8EBA42EE8081835A7D28BA313622EFE0A45",
+      "manifest": {
+        "schemaVersion": 1,
+        "mode": "console",
+        "framework": "net10.0",
+        "dependsOn": [
+          "Codebelt.Extensions.AspNetCore.Mvc.Formatters.Text.Yaml@11.0.0",
+          "Codebelt.Extensions.YamlDotNet@11.0.0"
+        ],
+        "sdk": "Microsoft.NET.Sdk.Web",
+        "frameworkReferences": [
+          "Microsoft.AspNetCore.App"
+        ]
+      }
+    },
+    {
+      "uid": "Codebelt.Extensions.AspNetCore.Text.Yaml.Converters.YamlConverterExtensions",
+      "exampleId": "Codebelt.Extensions.AspNetCore.Text.Yaml.Converters.YamlConverterExtensions#1",
+      "fenceOrdinal": 1,
+      "sourceSha256": "CED97497629397D131D4F0464D0392BE2CBE6562A9C3DF6C338D89A778441EC0",
+      "whitespaceSha256": "2FE4F32008EEDCD337AA1847A1AA2083F4EA56DE9A95431505B32BD72E1288D2",
+      "manifest": {
+        "schemaVersion": 1,
+        "mode": "console",
+        "framework": "net10.0",
+        "dependsOn": [
+          "Codebelt.Extensions.AspNetCore.Text.Yaml@11.0.0",
+          "Codebelt.Extensions.YamlDotNet@11.0.0"
+        ],
+        "sdk": "Microsoft.NET.Sdk.Web",
+        "frameworkReferences": [
+          "Microsoft.AspNetCore.App"
+        ]
+      }
+    },
+    {
+      "uid": "Codebelt.Extensions.YamlDotNet.Converters.ExceptionConverter",
+      "exampleId": "Codebelt.Extensions.YamlDotNet.Converters.ExceptionConverter#1",
+      "fenceOrdinal": 1,
+      "sourceSha256": "C0EA342EE3F516AA72D1219E0AEBB2E8BC39A1203AE3BABE55D2BEF3B9D03818",
+      "whitespaceSha256": "192DA8FB9801093470E35BC988021ACECBC73F656AD8C4E09B38D8DC76398C9E",
+      "manifest": {
+        "schemaVersion": 1,
+        "mode": "console",
+        "framework": "net10.0",
+        "dependsOn": [
+          "Codebelt.Extensions.YamlDotNet@11.0.0"
+        ]
+      }
+    },
+    {
+      "uid": "Codebelt.Extensions.YamlDotNet.Converters.ExceptionDescriptorConverter",
+      "exampleId": "Codebelt.Extensions.YamlDotNet.Converters.ExceptionDescriptorConverter#1",
+      "fenceOrdinal": 1,
+      "sourceSha256": "B396FC72B7266A50F8CF2A015159772F2AAB58E4F4945A623804468BC3037A1F",
+      "whitespaceSha256": "8A37A104E5AAE8EF08085637D35A465CC4A23D0F5650299EE450442D0EB7E46B",
+      "manifest": {
+        "schemaVersion": 1,
+        "mode": "console",
+        "framework": "net10.0",
+        "dependsOn": [
+          "Codebelt.Extensions.YamlDotNet@11.0.0",
+          "Cuemon.AspNetCore@11.0.1"
+        ]
+      }
+    },
+    {
+      "uid": "Codebelt.Extensions.YamlDotNet.Converters.YamlConverterExtensions",
+      "exampleId": "Codebelt.Extensions.YamlDotNet.Converters.YamlConverterExtensions#1",
+      "fenceOrdinal": 1,
+      "sourceSha256": "B7C0AD00031016DD92AA5CCB6106434E2931936357B761CE45EBA7F0372BBC3D",
+      "whitespaceSha256": "6B516424D44F2222D42E9587619401C584F2A4375AC119C4ACF4B91F45974E0D",
+      "manifest": {
+        "schemaVersion": 1,
+        "mode": "console",
+        "framework": "net10.0",
+        "dependsOn": [
+          "Codebelt.Extensions.YamlDotNet@11.0.0",
+          "Cuemon.AspNetCore@11.0.1"
+        ]
+      }
+    },
+    {
+      "uid": "Codebelt.Extensions.YamlDotNet.Diagnostics.ExceptionDescriptorExtensions",
+      "exampleId": "Codebelt.Extensions.YamlDotNet.Diagnostics.ExceptionDescriptorExtensions#1",
+      "fenceOrdinal": 1,
+      "sourceSha256": "FDB048A1A958E8BEE14442E3C290A9790031CADD57AF3FD3FBAF6C2560564110",
+      "whitespaceSha256": "277DCA9EF5ABACC4E672BBE8F5A5EE65F8E977CCEAA0886AA67020F9E9F54C6F",
+      "manifest": {
+        "schemaVersion": 1,
+        "mode": "console",
+        "framework": "net10.0",
+        "dependsOn": [
+          "Codebelt.Extensions.YamlDotNet@11.0.0",
+          "Cuemon.AspNetCore@11.0.1"
+        ]
+      }
+    },
+    {
+      "uid": "Codebelt.Extensions.YamlDotNet.Formatters.YamlFormatter",
+      "exampleId": "Codebelt.Extensions.YamlDotNet.Formatters.YamlFormatter#1",
+      "fenceOrdinal": 1,
+      "sourceSha256": "90E8CF1F0A3B30D0E46EA992DD5D97B18C1ABA25BEFEC1F5E5867C679B7BF433",
+      "whitespaceSha256": "631150C207D19C36ECFC7E40575A3E312F91580851CCCB1A5361B96A53E6D9A2",
+      "manifest": {
+        "schemaVersion": 1,
+        "mode": "console",
+        "framework": "net10.0",
+        "dependsOn": [
+          "Codebelt.Extensions.YamlDotNet@11.0.0"
+        ]
+      }
+    },
+    {
+      "uid": "Codebelt.Extensions.YamlDotNet.Formatters.YamlFormatterOptionsExtensions",
+      "exampleId": "Codebelt.Extensions.YamlDotNet.Formatters.YamlFormatterOptionsExtensions#1",
+      "fenceOrdinal": 1,
+      "sourceSha256": "AC7F4A08699927258AA2D0650248A9F0B7213EC64F7A45F7F57A712C5A79D177",
+      "whitespaceSha256": "BF52E0B7ED89CFD48818FA9784157C76556CC8553C97BE41C3BDF0F7F2BB7489",
+      "manifest": {
+        "schemaVersion": 1,
+        "mode": "console",
+        "framework": "net10.0",
+        "dependsOn": [
+          "Codebelt.Extensions.YamlDotNet@11.0.0",
+          "YamlDotNet@18.1.1"
+        ]
+      }
+    },
+    {
+      "uid": "Codebelt.Extensions.YamlDotNet.YamlConverterFactory",
+      "exampleId": "Codebelt.Extensions.YamlDotNet.YamlConverterFactory#1",
+      "fenceOrdinal": 1,
+      "sourceSha256": "F3410C5D0C0691E47FD4FA7146870F6E147E5DD7C7F8706FA497FF0361EB4642",
+      "whitespaceSha256": "9424BF6846047DA599D9AD54FAFF594775C70A4B5B6B852540154CE09BCD0EB8",
+      "manifest": {
+        "schemaVersion": 1,
+        "mode": "console",
+        "framework": "net10.0",
+        "dependsOn": [
+          "Codebelt.Extensions.YamlDotNet@11.0.0",
+          "YamlDotNet@18.1.1"
+        ]
+      }
+    },
+    {
+      "uid": "Codebelt.Extensions.YamlDotNet.YamlSerializerOptions",
+      "exampleId": "Codebelt.Extensions.YamlDotNet.YamlSerializerOptions#1",
+      "fenceOrdinal": 1,
+      "sourceSha256": "BB8C4837AE7B9954D9860F623DC0377F692DF2FB8D974294326792D431E38049",
+      "whitespaceSha256": "FE26A6B9BA922F7993D708AB2F0A16C6FF0E0E968773348A2B059CBD432271F4",
+      "manifest": {
+        "schemaVersion": 1,
+        "mode": "console",
+        "framework": "net10.0",
+        "dependsOn": [
+          "Codebelt.Extensions.YamlDotNet@11.0.0",
+          "YamlDotNet@18.1.1"
+        ]
+      }
+    },
+    {
+      "uid": "Codebelt.Extensions.YamlDotNet.EmitterExtensions",
+      "exampleId": "Codebelt.Extensions.YamlDotNet.EmitterExtensions#1",
+      "fenceOrdinal": 1,
+      "sourceSha256": "37B16BB024A68D5AE7F0F69B64F9F12D9FD2D12A379E78BC4BD5C9B5D4FF8625",
+      "whitespaceSha256": "8DFAF90E419F866AB5F8EA477490D25564E4761428D0BF566B348C97B2FDF9BB",
+      "manifest": {
+        "schemaVersion": 1,
+        "mode": "console",
+        "framework": "net10.0",
+        "dependsOn": [
+          "Codebelt.Extensions.YamlDotNet@11.0.0",
+          "YamlDotNet@18.1.1"
+        ]
+      }
+    },
+    {
+      "uid": "Codebelt.Extensions.YamlDotNet.NodeOptions",
+      "exampleId": "Codebelt.Extensions.YamlDotNet.NodeOptions#1",
+      "fenceOrdinal": 1,
+      "sourceSha256": "AA4F5FA19C1C8B347D697BF1E0C9D4EB6CDC2B0603C0F0D16163957E6709EDF3",
+      "whitespaceSha256": "71CC3439F31DFE9ECC3AB80AABB65510EBC20A5AAA552F7B5C57EF6E4602B711",
+      "manifest": {
+        "schemaVersion": 1,
+        "mode": "console",
+        "framework": "net10.0",
+        "dependsOn": [
+          "Codebelt.Extensions.YamlDotNet@11.0.0",
+          "YamlDotNet@18.1.1"
+        ]
+      }
+    },
+    {
+      "uid": "Codebelt.Extensions.YamlDotNet.ScalarOptions",
+      "exampleId": "Codebelt.Extensions.YamlDotNet.ScalarOptions#1",
+      "fenceOrdinal": 1,
+      "sourceSha256": "47933202F806A1B012C758EA5AA49BE6344CB01E155B99C0CD7CFC68BFD14BF8",
+      "whitespaceSha256": "4A7AECAA4F3F77F544BC02F33627A4D077736449CEBAB2B4002CD2189D823973",
+      "manifest": {
+        "schemaVersion": 1,
+        "mode": "console",
+        "framework": "net10.0",
+        "dependsOn": [
+          "Codebelt.Extensions.YamlDotNet@11.0.0",
+          "YamlDotNet@18.1.1"
+        ]
+      }
+    },
+    {
+      "uid": "Codebelt.Extensions.YamlDotNet.Formatters.YamlFormatterOptions",
+      "exampleId": "Codebelt.Extensions.YamlDotNet.Formatters.YamlFormatterOptions#1",
+      "fenceOrdinal": 1,
+      "sourceSha256": "07C621233F948A15FD4292BD8AC9FBD7F6674D1B4F6260AF7DA6AFEC5200C9BD",
+      "whitespaceSha256": "95919D3ED4815D10BB99E531D1665418DE33AF6D9499886F9885B6FB189AF0DC",
+      "manifest": {
+        "schemaVersion": 1,
+        "mode": "console",
+        "framework": "net10.0",
+        "dependsOn": [
+          "Codebelt.Extensions.YamlDotNet@11.0.0",
+          "Cuemon.AspNetCore@11.0.1"
+        ]
+      }
+    }
+  ]
+}

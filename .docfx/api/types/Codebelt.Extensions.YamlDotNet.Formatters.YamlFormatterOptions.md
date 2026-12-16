@@ -31,9 +31,6 @@ class Program
             SensitivityDetails = FaultSensitivityDetails.FailureWithStackTrace | FaultSensitivityDetails.FailureWithData
         };
         
-        // Add custom converters to the settings
-        options.Settings.Converters.AddFailureConverter();
-        
         // Use options to create a formatter
         var formatter = new YamlFormatter(options);
         
@@ -54,3 +51,7 @@ class Program
     }
 }
 ```
+
+<!-- docfx-run-actions:start -->
+<div class="docfx-run-actions" data-example-id="5bcc8206a18f1653fc81d6c0"><a href="~/run-actions/5bcc8206a18f1653fc81d6c0/native.ps1" data-transport="native">View Native Script</a> · <a href="~/run-actions/5bcc8206a18f1653fc81d6c0/docker.ps1" data-transport="docker">View Docker Script</a></div>
+<!-- docfx-run-actions:end -->
